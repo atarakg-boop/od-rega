@@ -3,142 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>עוד רגע</title>
-<meta name="claude:search" content="הדמיה תלת־ממדית אינטראקטיבית של קונספט למקלחת בבית של משפחה. יד שנחה על הגוף מביאה לשם את המים, קליק בברז מתחיל פרידה הדרגתית, ומתלה המגבת הוא ההסכמה לזכור. כולל התהליך המלא, מקרי קצה, אורחת, ומה עוד לא נבדק. Interactive 3D shower concept simulation, full process and edge cases.">
+<title>מתאים לי</title>
+<meta name="claude:search" content="הדמיה תלת־ממדית אינטראקטיבית של קונספט למקלחת. מחוון אחד שמחליקים לאורך מסלול מתעגל ומסובבים: המים עוברים מהגב לכתפיים, לצוואר ולראש, ומתחזקים או נחלשים. כולל הדגמה, מעגל אינטראקציה חי ובריף עיצובי: הבעיה, התהליך, מה קיים, המוצר, החידוש וגבולות ההצעה. Interactive 3D shower interface concept, one knob on a curved track.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
 <style>
-:root{--deep:#0d3137;--deep2:#164750;--plaster:#efe5d6;--ink:#12292d;--soft:#465a5d;--coral:#d9482b;--water:#8fd0da;--line:#cdbfa9}
+:root{--deep:#0d3137;--plaster:#efe5d6;--ink:#12292d;--soft:#465a5d;--coral:#d9482b;--water:#8fd0da;--line:#cdbfa9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:var(--plaster);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800;text-wrap:balance}h3{font-size:20px;line-height:1.3}
-button,input{font:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-offset:2px}
-.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800;text-wrap:balance}h3{font-size:24px;line-height:1.25}
+button{font:inherit}button:focus-visible{outline:3px solid var(--water);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(44px,6vw,80px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.stage{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);height:100svh;min-height:640px;max-height:1000px;background:var(--deep);color:#fff}
-.side{display:flex;flex-direction:column;gap:12px;padding:22px 26px 16px;overflow:auto}
-.side h1{font-size:36px;line-height:1.05;font-weight:800}
-.side .sub{color:#c9dfe2}
-.now{flex:1 0 auto;min-height:170px}
-.now h2{font-size:30px;margin-bottom:8px}
-.now p+p{margin-top:10px;color:#c9dfe2}
-.now b{color:#fff}
-.view{position:relative;overflow:hidden;background:#24545c}
-.view canvas{display:block;width:100%;height:100%}
-.load{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
-fieldset{border:0;padding:0;margin:0}legend{font-size:15px;color:#c9dfe2;padding:0;margin-bottom:6px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-height:44px;padding:0 11px;font-size:16px;border:1px solid #4d7f87;background:none;color:#fff;border-radius:6px;cursor:pointer}
-.seg button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}
-.seg button:disabled{opacity:.6;cursor:not-allowed;text-decoration:line-through}
-.habit{display:grid;gap:8px;border-top:1px solid #2f6069;padding-top:12px;font-size:16px;color:#c9dfe2}.habit b{color:#fff}.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.habit .ctl button{background:#fff;color:var(--deep);font-size:16px}#ask{color:#fff;font-weight:600}.hands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.habit .hands button[aria-pressed=true]{background:var(--water);color:var(--deep)}#hab{min-height:52px}.mem{color:#c9dfe2;font-size:16px;display:flex;gap:12px;justify-content:space-between;align-items:start}.mem b{color:#fff}#forget{flex:none;min-height:44px;margin-top:-9px;cursor:pointer;background:none;border:0;color:#c9dfe2;text-decoration:underline;font-weight:400;padding:0;justify-self:start}.habit .ctl button:disabled,.habit .hands button:disabled{background:#2a5a63;color:#c9dfe2;cursor:default}.habit button{min-height:44px;border:0;border-radius:6px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer}
-.two{display:grid;gap:6px}
-.dock{position:absolute;inset-inline:0;bottom:0;padding:12px 16px 14px;background:rgba(13,49,55,.86);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.dock .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;display:grid;place-items:center}
-.dock svg{width:22px;height:22px;fill:currentColor}
-.track{position:relative}.track input{width:100%;height:30px;margin:0;accent-color:var(--water);display:block}
-.marks{display:flex;font-size:13.5px}.marks button{flex:var(--w);background:none;border:0;color:#c9dfe2;padding:3px 0;padding-inline-end:8px;min-height:28px;cursor:pointer;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.marks button[aria-current=step]{color:#fff;font-weight:700}
-.dock .wall{min-height:44px;padding:0 14px;border:1px solid #6b9aa1;background:none;color:#fff;border-radius:6px;cursor:pointer}
-.dock .wall[aria-pressed=true]{background:var(--water);color:var(--deep);border-color:var(--water);font-weight:700}
-.hint{position:absolute;top:12px;inset-inline-start:14px;font-size:14px;background:rgba(13,49,55,.75);padding:4px 10px;border-radius:4px}
-@media(max-width:820px){.stage{display:flex;flex-direction:column-reverse;height:auto;max-height:none}.view{height:66svh;min-height:430px}.side{overflow:visible}.side h1{font-size:34px}.now{min-height:150px}.dock{grid-template-columns:auto 1fr;gap:8px 12px}.two{grid-column:1/-1}.marks button{font-size:0;min-height:12px;padding:0}.marks button[aria-current=step]{font-size:14px;overflow:visible}}
+.stage{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);height:100svh;min-height:690px;max-height:1000px;background:var(--deep);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px;padding:24px 26px 18px;overflow:auto}
+.side h1{font-size:40px;line-height:1;font-weight:800}.side .sub,.now p{color:#c9dfe2}.sub{margin-top:6px}
+.now{min-height:92px}.now h2{font-size:26px;margin-bottom:4px}
+#ctl{display:block;width:100%;max-height:330px;flex:1 1 300px;min-height:260px;touch-action:none;cursor:grab;user-select:none;direction:ltr}#ctl:active{cursor:grabbing}
+#ctl text{font:600 14px Assistant,Arial,sans-serif;fill:#c9dfe2}#knob{outline:none}#knob:focus-visible .cap{stroke:var(--water);stroke-width:4}
+.row{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center}.row button,.seg button{min-height:44px;border-radius:6px;cursor:pointer}
+.row button{border:0;background:#fff;color:var(--deep);font-size:22px;font-weight:700;line-height:1}.meter{font-size:15px;color:#c9dfe2}.meter i{display:block;height:6px;margin-top:4px;background:#2f6069;border-radius:3px}.meter b{display:block;height:6px;width:40%;background:var(--water);border-radius:3px}
+fieldset{border:0;padding:0;margin:0}legend{font-size:15px;color:#c9dfe2;padding:0;margin-bottom:5px}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid #4d7f87;background:none;color:#fff}.seg button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}
+#show{min-height:46px;border:0;border-radius:6px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer}
+.view{position:relative;overflow:hidden;background:#24545c}.view canvas{display:block;width:100%;height:100%}.load{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;padding:24px;text-align:center}
+.land{position:absolute;top:16px;inset-inline-start:16px;padding:8px 16px 10px;background:rgba(13,49,55,.88);border-radius:6px;color:#c9dfe2;font-size:15px;line-height:1.25}.land b{display:block;color:#fff;font-size:30px;line-height:1.1}
+.loop{position:absolute;bottom:0;inset-inline:0;margin:0;padding:10px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;background:rgba(13,49,55,.88)}.loop li{padding:6px 4px;text-align:center;font-size:15px;line-height:1.25;color:#c9dfe2;border:1px solid #3f7179;border-radius:4px;transition:background .25s,color .25s}.loop .on{background:var(--water);border-color:var(--water);color:var(--deep);font-weight:700}
+.hint{position:absolute;bottom:68px;inset-inline-start:16px;font-size:14px;background:rgba(13,49,55,.75);padding:3px 10px;border-radius:4px}
+.tag{position:absolute;top:0;left:0;padding:1px 9px 2px;border-radius:4px;background:#fffaf1;color:#12292d;font-size:14px;font-weight:700;pointer-events:none;white-space:nowrap}
+@media(max-width:820px){.stage{display:flex;flex-direction:column-reverse;height:auto;max-height:none}.view{height:56svh;min-height:380px}.side{overflow:visible;padding:16px 18px 24px}.side h1{font-size:34px}#ctl{flex:none;height:290px}.loop{padding:8px;gap:4px}.loop li{font-size:13px;display:grid;place-items:center}.hint,.tag:last-child{display:none}.land b{font-size:24px}}
 </style>
 <main>
 <section class="stage" aria-label="הדמיית המקלחת">
 <div class="side">
-<div><h1>עוד רגע</h1><p class="sub">מניחים יד על הגוף, והמים באים לשם.</p></div>
-<div class="now" aria-live="polite"><h2 id="t">כניסה</h2><p id="p"></p><p id="m"></p></div>
-<div class="habit"><p id="ask"></p><div class="hands" id="hand"></div><div class="ctl"><button type="button" id="step">צעד הצידה</button><button type="button" id="click">קליק בברז</button><button type="button" id="close">סגירה מלאה</button></div></div>
-<fieldset><legend>איזה מתלה סובבו?</legend><div class="seg" id="who"></div></fieldset>
-<fieldset><legend>מתי?</legend><div class="seg" id="time"></div></fieldset>
-<div class="mem"><p id="hab" aria-live="polite"></p><button type="button" id="forget">שכחי אותי</button></div>
-<fieldset><legend>איך מתרחצים?</legend><div class="seg" id="pose"></div></fieldset>
+<div><h1>מתאים לי</h1><p class="sub">מסלול אחד של מים, מהגב ועד הראש.</p></div>
+<div class="now" aria-live="polite"><h2 id="t">הזיזי את המחוון</h2><p id="p">החליקי אותו לאורך המסלול, או סובבי את הטבעת שסביבו.</p></div>
+<svg id="ctl" viewBox="8 44 292 292" role="group" aria-label="המחוון">
+<path class="pt" fill="none" stroke="#24555e" stroke-width="58" stroke-linecap="round"/><path class="pt" fill="none" stroke="#071d21" stroke-width="7" stroke-linecap="round"/>
+<g id="stop"><path d="M-24 0H24" stroke="#d9482b" stroke-width="5" stroke-linecap="round"/><path d="M34 0H60" stroke="#c9dfe2" stroke-width="1"/><text x="66" y="5">עצירה לפני הראש</text></g>
+<g id="knob" tabindex="0" role="slider" aria-label="מיקום המים. חצים למעלה ולמטה מזיזים, ימינה ושמאלה משנים עוצמה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12">
+<circle r="47" fill="none" stroke="#8fd0da" stroke-opacity=".28" stroke-width="16"/><g id="ring"><circle cy="-47" r="9" fill="#8fd0da"/><path d="M0 -27V-15" stroke="#d9482b" stroke-width="5" stroke-linecap="round"/></g>
+<circle class="cap" r="31" fill="#f6f3ec" style="mix-blend-mode:normal"/><path d="M-6 -7 L0 -14 L6 -7 M-6 7 L0 14 L6 7" fill="none" stroke="#0d3137" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<div class="row"><button type="button" id="more" aria-label="חזק יותר">+</button><div class="meter">עוצמה<i><b id="bar"></b></i></div><button type="button" id="less" aria-label="חלש יותר">−</button></div>
+<fieldset><legend>גובה המתרחצת</legend><div class="seg" id="tall"></div></fieldset>
+<button type="button" id="show">הראי לי איך זה עובד</button>
 </div>
-<div class="view" id="view">
-<p class="load" id="load">בונה את החלל…</p>
-<p class="hint">גררי כדי לסובב</p>
-<div class="dock">
-<button class="play" id="play" aria-label="השהיה"><svg viewBox="0 0 24 24"><path id="pi" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-<div class="track"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="מיקום ברצף"><div class="marks" id="marks"></div></div>
-<div class="two"><button class="wall" id="wall" aria-pressed="false">מאחורי הקיר</button></div>
-</div>
-</div>
+<div class="view" id="view"><p class="load" id="load">בונה את החלל…</p><p class="land">המים על<b id="zone">גב</b></p><p class="hint">גררי כדי לסובב את החלל</p><ol class="loop" id="loop" aria-label="מעגל האינטראקציה"><li>פעולה ביד</li><li>תגובת המים</li><li>משוב בגוף</li><li>תיקון או שהייה</li></ol></div>
 </section>
 <style>
-table{width:100%;border-collapse:collapse;margin-top:28px}
-thead th{font-size:15px;font-weight:600;text-align:start;color:var(--soft);padding:8px 0 8px 18px;border-bottom:2px solid var(--ink)}
-tbody th{text-align:start;font-weight:700;width:9em;padding:15px 0 15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody td{padding:15px 0 15px 22px;border-bottom:1px solid var(--line);vertical-align:top}
-.t2 tbody th{width:17em}.t4 td{width:29%}
-.cases{background:#fffaf1}.lead{margin-top:14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
-@media(max-width:700px){thead{display:none}tbody tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,tbody td,.t2 tbody th,.t4 td{border:0;padding:3px 0;width:auto}.t4 td::before{content:attr(data-l) ": ";color:var(--soft)}}
+.toc{display:flex;flex-wrap:wrap;gap:4px 26px;padding:12px max(5vw,18px);background:#fffaf1;font-weight:600}.toc a{padding:8px 0;text-decoration:none}.toc a:hover{text-decoration:underline}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:30px clamp(24px,4vw,56px);margin-top:28px}.g.two{grid-template-columns:1fr 1fr}.g p{margin-top:4px}.lead{font-size:20px;max-width:64ch;margin-top:14px}
+.ask{margin-top:30px;padding:22px 26px;background:var(--deep);color:#fff;font-size:21px;line-height:1.45;border-radius:6px}.ask b{display:block;color:var(--water);font-size:17px}
+.do{background:var(--deep);color:#fff}.do .g p{color:#dcebed}.do .acts h3{font-size:32px}.do .two{border-top:1px solid #3f7179;padding-top:26px}.light{background:#fffaf1}.pick{border-top:2px solid var(--coral);padding-top:24px}
+.new{background:var(--water)}.new p{max-width:66ch;margin-top:14px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin-top:24px}thead th{text-align:start;font-size:15px;color:var(--soft);font-weight:600;padding:8px 0 8px 18px;border-bottom:2px solid var(--ink)}tbody th{width:13em;text-align:start}tbody th,tbody td{vertical-align:top;padding:14px 0 14px 20px;border-bottom:1px solid var(--line)}
+.pat{margin:14px 0 0}.pat div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:7px 0}.pat dt{font-weight:700}.pat dd{margin:0}.sub3{margin-top:36px}small{display:block;margin-top:34px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.g,.g.two{grid-template-columns:1fr}thead{display:none}tbody tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}tbody th,tbody td{width:auto;border:0;padding:2px 0}tbody td::before{content:attr(data-l) ": ";color:var(--soft)}.pat div{grid-template-columns:1fr;gap:0}}
 </style>
-<section class="band"><div class="in"><h2>התהליך המלא, מהמגבת עד המגבת</h2>
-<p class="lead">יש לך שלושה דברים ללמוד: יד שנחה, צעד הצידה, וקליק בברז. כל השאר קורה לבד. מי שלא תשתמש באף אחד מהם תקבל מקלחת רגילה.</p>
-<table class="t4"><thead><tr><th scope="col">שלב</th><th scope="col">מה את עושה</th><th scope="col">מה המים עושים</th><th scope="col">מה נשמר</th></tr></thead><tbody><tr><th scope="row">לפני</th><td data-l="מה את עושה">מסובבת את מתלה המגבת שלך, אם את רוצה שיזכרו אותך. לא חובה.</td><td data-l="מה המים עושים">עוד אין מים.</td><td data-l="מה נשמר">רק איזה מתלה סובב.</td></tr><tr><th scope="row">פתיחה</th><td data-l="מה את עושה">פותחת את הברז בצד העמוד ומכוונת חום. אז מסתובבת.</td><td data-l="מה המים עושים">מתחילים בכתפיים. העמוד מודד גובה באותו רגע, כדי לכוון.</td><td data-l="מה נשמר">כלום. הגובה נשכח בסגירה.</td></tr><tr><th scope="row">במהלך</th><td data-l="מה את עושה">מניחה יד על הראש, הכתף, המותן או הירך, ומשאירה אותה כשנייה.</td><td data-l="מה המים עושים">עוברים לשם. מקום אחד בכל פעם. מותן מביאה מים לגב, ירך לרגליים.</td><td data-l="מה נשמר">עד הסגירה: איפה המים היו הכי הרבה.</td></tr><tr><th scope="row">סבון</th><td data-l="מה את עושה">צעד הצידה.</td><td data-l="מה המים עושים">נעצרים. כשאת חוזרת, הם חוזרים לאותו מקום ולאותו חום.</td><td data-l="מה נשמר">כלום.</td></tr><tr><th scope="row">סיום</th><td data-l="מה את עושה">מסובבת את הברז חזרה עד הקליק.</td><td data-l="מה המים עושים">עוברים למקום שלך ונחלשים במשך כדקה.</td><td data-l="מה נשמר">כלום עדיין.</td></tr><tr><th scope="row">עוד רגע</th><td data-l="מה את עושה">מניחה יד שוב.</td><td data-l="מה המים עושים">גל נוסף, עד שלושה. יד במקום אחר מעבירה אותם לשם.</td><td data-l="מה נשמר">כלום עדיין.</td></tr><tr><th scope="row">אחרי</th><td data-l="מה את עושה">סוגרת את הברז ולוקחת מגבת. המתלה חוזר למקומו לבד.</td><td data-l="מה המים עושים">סגורים.</td><td data-l="מה נשמר">אם סובבת מתלה: המקום שלך וכמה גלים, לפי בוקר, ערב או סוף שבוע. בעמוד עצמו בלבד.</td></tr></tbody></table></div></section>
-
-<section class="band cases"><div class="in"><h2>בית של משפחה, וימים שלא הולכים לפי התוכנית</h2>
-<table class="t2"><thead><tr><th scope="col">מה קורה אם…</th><th scope="col">התשובה</th></tr></thead><tbody><tr><th scope="row">באה אורחת</th><td data-l="התשובה">היא לא מסובבת מתלה ומקבלת את כל המקלחת. בסוף המים נפרדים במקום שבו היו הכי הרבה היום, והכול נשכח.</td></tr><tr><th scope="row">היום בא לי משהו אחר</th><td data-l="התשובה">מניחה יד במקום אחר, גם באמצע הפרידה. ההרגל משתנה רק אם זה קורה פעמיים ברצף.</td></tr><tr><th scope="row">אני ממהרת</th><td data-l="התשובה">סוגרת את הברז עד הסוף ומדלגת על הקליק. אין פרידה, ולא נלמד דבר.</td></tr><tr><th scope="row">שכחתי לסובב את המתלה</th><td data-l="התשובה">לא איבדת כלום. המקלחת הזו פשוט לא נזכרת.</td></tr><tr><th scope="row">סובבתי מתלה של מישהו אחר</th><td data-l="התשובה">המים ילכו למקום שלו. יד אחת מתקנת, ופעם אחת לא משנה לו את ההרגל.</td></tr><tr><th scope="row">שמתי יד בטעות, או חפפתי ראש</th><td data-l="התשובה">יד שזזה לא נחשבת. אם המים עברו בטעות, יד במקום הנכון מחזירה אותם.</td></tr><tr><th scope="row">ילד מתקלח</th><td data-l="התשובה">העמוד מכוון לגובה שלו, ולחום יש מגבלה מכנית בברז. קטנים מתקלחים עם הטוש הידני ועם מבוגר.</td></tr><tr><th scope="row">שניים יחד</th><td data-l="התשובה">העמוד לא מנחש של מי היד. המחוות כבויות, והמים נשארים בכתפיים.</td></tr><tr><th scope="row">מתרחצים בישיבה</th><td data-l="התשובה">הכיוון יורד. צעד הצידה מתחלף בברז, ולרגליים יש טוש ידני.</td></tr><tr><th scope="row">קשה להרים יד</th><td data-l="התשובה">כתף ומותן מספיקות. מי שלא יכולה גם את זה מקבלת מקלחת רגילה עם ברז וטוש ידני.</td></tr><tr><th scope="row">יצאתי ושכחתי לסגור</th><td data-l="התשובה">בלי אדם מולו העמוד לא מזרים. אחרי חמש דקות הוא ננעל עד שסוגרים את הברז ופותחים מחדש.</td></tr><tr><th scope="row">הפסקת חשמל או תקלה</th><td data-l="התשובה">הפתח של הכתפיים נשאר פתוח, והמקלחת עובדת עם הברז. אין פרידה הדרגתית.</td></tr><tr><th scope="row">אני רוצה שישכחו אותי</th><td data-l="התשובה">מסובבת את המתלה שמאלה ומחזיקה. הזיכרון של המתלה הזה נמחק.</td></tr><tr><th scope="row">יותר מארבעה בבית</th><td data-l="התשובה">מוסיפים מתלה. מתלה הוא חפץ ולא חשבון, ואין עליו שם.</td></tr></tbody></table></div></section>
-
-<style>
-.parts{background:var(--deep);color:#fff}.parts dl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px);margin:28px 0 0}
-.parts dl div{padding:16px 0;border-top:1px solid #2f6069}.parts dt{font-weight:700;font-size:20px}.parts dd{margin:4px 0 0;color:#c9dfe2}
-.truth .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:28px}
-.truth ul{margin:12px 0 0;padding:0;list-style:none}.truth li{padding:12px 0;border-top:1px solid var(--line)}
-.ask{background:var(--coral);color:#fff}.ask ul{margin:24px 0 0;padding:0;list-style:none;font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:600}.ask li{padding:14px 0;border-top:1px solid #f0a593}
-@media(max-width:700px){.truth .g,.parts dl{grid-template-columns:1fr}}
-</style>
-<section class="band parts"><div class="in"><h2>מה הורדנו, ולמה</h2>
-<dl>
-<div><dt>אפליקציה</dt><dd>אין. כל מה שהיא עשתה, הגוף והברז עושים במקום. בבית של משפחה היא גם הייתה יוצרת חשבונות ומנהל.</dd></div>
-<div><dt>הזנת גובה</dt><dd>הגובה חשוב לכיוון המים, ולא לזיהוי. הוא נמדד בכל פעם מחדש, ולכן הוא נכון גם לאורחת ולילד שגדל.</dd></div>
-<div><dt>כפתור נוסף</dt><dd>שני פקדים על אותו קיר מבלבלים. הברז כבר נמצא ביד ברגע הסיום.</dd></div>
-<div><dt>מצלמה</dt><dd>אין. חיישן קרבה בעמוד קולט מרחק וצורה גסה. הוא עדיין חיישן מול גוף עירום, ואת זה צריך לומר ביושר.</dd></div>
-<div><dt>יומן</dt><dd>היה בקונספט המקורי. ירד כי הוא מכניס את לוח הזמנים למקום היחיד בבית שאין בו מסך.</dd></div>
-<div><dt>דופק ומשקל</dt><dd>מים חמים מעלים דופק בעצמם, ולכן המדידה במקלחת מטעה. נשאר ככיוון עתידי, לפני הכניסה ובהסכמה.</dd></div>
-<div><dt>סיום קריר</dt><dd>דורש חיבור נוסף למים קרים, ולא מתאים לכל אחד. אפשר לשקול אחר כך למי שמתאמן.</dd></div>
-<div><dt>שליטה ברגליים</dt><dd>רצפה רטובה ורגל באוויר הן סכנת החלקה. צעד הצידה הוא התנועה היחידה.</dd></div>
-</dl></div></section>
-
-<section class="band truth"><div class="in"><h2>איפה יש חידוש, ומה כבר קיים</h2>
-<div class="g">
-<div><h3>כבר קיים</h3><ul>
-<li><a href="https://patents.google.com/patent/US11099540B2/en">מקלחת שמתאימה רצף לפי אדם וזמן</a></li>
-<li><a href="https://patents.google.com/patent/US20020007510A1/en">מים שנעצרים כשהאדם זז הצידה, עם הגדרות אישיות</a></li>
-<li><a href="https://patents.google.com/patent/US5853130A/en">זרם שעוקב אחרי הגוף</a></li>
-<li><a href="https://patents.google.com/patent/US12023692B2/en">חיישני מחוות במתקני מים</a></li></ul></div>
-<div><h3>מה אנחנו מציעות</h3><ul>
-<li>יד שנחה על הגוף שלי מביאה את המים לאותו מקום. הגוף הוא הממשק.</li>
-<li>המים מתכנסים למקום האישי שלי, במקום פשוט להיסגר.</li>
-<li>מתלה המגבת הוא ההסכמה לזכור. ברירת המחדל היא לשכוח.</li>
-<li>לא מצאנו את השילוב הזה בחיפוש קצר. זו לא הוכחה שהוא לא קיים.</li></ul></div>
-</div>
-<div class="g" style="margin-top:48px">
-<div><h3>נשען על מקורות</h3><ul>
-<li>אפשר לגעת בגוף עצמו כממשק, גם בלי להסתכל: <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/p111-harrison.pdf">מחקר Skinput</a>.</li>
-<li>הסוף משפיע על הזיכרון של חוויה שלמה: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12392854/">כלל השיא והסוף</a>. הניסויים שם היו על חוויות לא נעימות, ולכן זו השאלה.</li>
-<li>מים חמימים שעה עד שעתיים לפני השינה קיצרו את זמן ההירדמות: <a href="https://pubmed.ncbi.nlm.nih.gov/31102877/">סקירת מחקרים</a>.</li>
-<li>הגוף כמפת חישה: מחקר הרקע שלנו.</li></ul></div>
-<div><h3>עוד השערה, ואיך בודקים בשיחה</h3><ul>
-<li><b>קשה לסיים מקלחת בערב.</b> "ספרי לי על הדקה האחרונה במקלחת של אתמול."</li>
-<li><b>לכל אחד מקום אחר לסיום.</b> "איפה המים היו כשסגרת?"</li>
-<li><b>יד על הגוף היא תנועה טבעית.</b> מבקשים להדגים בלי מים, ומסתכלים.</li>
-<li><b>חיישן בלי מצלמה מקובל.</b> שואלים מה היו רוצות לדעת עליו לפני שמתקינים.</li>
-<li><b>החיישן עובד באדים.</b> שאלה למהנדס. זה הסיכון הטכני הגדול ביותר.</li></ul></div>
-</div></div></section>
-
-<section class="band ask"><div class="in"><h2>שלוש החלטות לפגישה</h2><ul>
-<li>האם רגע הסיום הוא מיקוד נכון לממשק אינטליגנטי?</li>
-<li>היומן ירד כי המקלחת היא מקום שקט. האם זה מקובל?</li>
-<li>המשתמשת הראשית היא מי שמתקלחת בערב בבית משותף ומתקשה לסיים. האם זה ממוקד מספיק?</li>
-</ul></div></section>
+<nav class="toc" aria-label="הבריף"><a href="#problem">מה זה בא לפתור</a><a href="#process">התהליך</a><a href="#existing">מה קיים</a><a href="#product">המוצר</a><a href="#new">החידוש</a><a href="#limits">היתכנות וגבולות</a></nav>
+<section class="band" id="problem"><div class="in"><h2>מה המוצר בא לפתור</h2><p class="lead">המקלחת היא לא רק ניקיון. היא יכולה לשמש גם להתעוררות, להתחדשות ולהפוגה מהשגרה. אנחנו מתמקדות ברגע שבו אדם מבקש להירגע ולהרגיש את המים במקום שנעים לו: בגב, בכתפיים, בצוואר או בראש.</p><p class="lead">כדי להגיע לשם הוא משתמש היום בטוש ידני, משנה תנוחה או מכוון פתח התזה. <b>ההשערה שלנו:</b> האחיזה, ההגעה וההתעסקות בבקרות עלולות לקטוע את הרגע.</p><p class="ask"><b>שאלת העיצוב</b>כיצד ניתן לאפשר לאדם להתאים את מיקום ועוצמת מגע המים בגופו באמצעות ממשק מישושי ומשוב תחושתי בזמן אמת, באופן שיתמוך בחוויית הרגיעה תוך שמירה על רצף הרחצה ועל שליטתו?</p></div></section>
+<section class="band light" id="process"><div class="in"><h2>התהליך: מהמחקר להחלטה</h2><div class="g"><div><h3>רחצה כחוויה משתנה</h3><p>מחקר על שגרת הרחצה תיאר את תפקיד המקלחת בהתעוררות בבוקר ובהתחדשות אחרי העבודה (<a href="https://doi.org/10.1177/0961463X18820749">Gram-Hanssen, 2020</a>).</p></div><div><h3>הגוף כמפת חישה</h3><p>מחקר על מגע מצביע על הבדלים בתפיסת גירוי בין אזורי עור (<a href="https://doi.org/10.3389/fnbeh.2014.00034">Ackerley, 2014</a>). מחקר על זרמי מים מצביע על הבדלים בתגובה לאיכויות זרימה (<a href="https://doi.org/10.3389/fnhum.2019.00460">Kanayama, 2020</a>).</p></div><div><h3>איכות חוויית הרחצה</h3><p>עוצמת ההתזה, פיזור המים והטמפרטורה משפיעים על החוויה (<a href="https://doi.org/10.1007/s11356-019-07235-y">Adeyeye et al., 2020</a>). במחקר עם 30 משתתפים, כוח ההתזה וספיקת המים היו גורמים בולטים בנוחות (<a href="https://doi.org/10.2991/icsd-16.2017.79">Chan et al., 2016</a>).</p></div></div><div class="g two pick"><div><h3>העוגן שבחרנו: הגוף כמפת חישה</h3><p>מתוכו צמצמנו לגירוי אחד, מגע המים, ולשני ממדים: מיקום ועוצמה. הטמפרטורה נשארת בבקרה הרגילה של המקלחת.</p></div><div><h3>למה מסלול ולא נקודה</h3><p>אם אזורי הגוף חשים מגע אחרת, אין מקום אחד שנכון לכולם. לכן בחרנו במסלול רציף מהגב ועד הראש, והאדם הוא שמחליט היכן לעצור.</p></div></div></div></section>
+<section class="band" id="existing"><div class="in"><h2>מה קיים היום</h2><table><thead><tr><th scope="col">פתרון</th><th scope="col">יכולת קיימת</th><th scope="col">הפער שאנחנו מבקשות לבחון</th></tr></thead><tbody><tr><th scope="row">טוש ידני או מסילה רגילה</th><td data-l="קיים">כיוון חופשי ומיידי של המים, אפשרות לקיבוע על מסילה.</td><td data-l="הפער">האם אפשר להישאר בתחושה בלי לאחוז בטוש או לשנות תנוחה?</td></tr><tr><th scope="row">תזוזה קטנה של הגוף</th><td data-l="קיים">בלי מוצר: מתקרבים, מתכופפים או מסתובבים אל המים.</td><td data-l="הפער">האם יש ערך בכך שהמים מגיעים אל הגוף, והתנוחה הנוחה נשמרת?</td></tr><tr><th scope="row"><a href="https://www.kohler.com/en/products/showers/shop-shower-trims-valves/anthem-digital-control-28214-asc">Kohler Anthem Plus</a></th><td data-l="קיים">בקרה דיגיטלית על ספיקה, טמפרטורה ופתחים, עם אפשרות לתוכניות אישיות.</td><td data-l="הפער">כוונון בבקר מישושי אחד של עוצמה ושל מיקום רציף, בלי לבחור פתח או תוכנית.</td></tr><tr><th scope="row"><a href="https://www.thermasol.com/products/body-spray">ThermaSol Body Spray</a></th><td data-l="קיים">פיית גוף קבועה עם זווית מתכווננת למגע ממוקד.</td><td data-l="הפער">מקום מגע שמשתנה ברצף מהגב ועד הראש, מבקר בהישג היד.</td></tr></tbody></table><h3 class="sub3">תקדימים טכנולוגיים</h3><dl class="pat"><div><dt><a href="https://patents.google.com/patent/DE19510940A1/en">DE19510940A1</a></dt><dd>טוש שמחליק על מסילה מתעגלת. זווית המים משתנה, ובקצה העליון הוא משמש כראש עילי.</dd></div><div><dt><a href="https://patents.justia.com/patent/9702127">US9702127B2</a></dt><dd>פיית גוף ממונעת שנעה לאורך מסילה ונשלטת בלוח כפתורים, בין השאר לגב עליון ולגב תחתון.</dd></div><div><dt><a href="https://patents.google.com/patent/US6233757B1/en">US6233757B1</a></dt><dd>פיית גוף הנעה על מסילה.</dd></div><div><dt><a href="https://patents.google.com/patent/EP2318598A1/en">EP2318598A1</a></dt><dd>כוונון ראש טוש מממשק מרוחק.</dd></div><div><dt><a href="https://patents.google.com/patent/US12523027B2/en">US12523027B2</a></dt><dd>התאמה אוטומטית של גובה הפייה לגובה המשתמש.</dd></div></dl></div></section>
+<section class="band do" id="product"><div class="in"><h2>המוצר: שלוש פעולות</h2><p class="lead">פיית התזה אחת נעה על מסילה שעולה לאורך הקיר מאחורי המתרחצת ומתעגלת מעל הראש. מחוון עגול אחד, בהישג היד על קיר הצד, נע במסילה קטנה באותה צורה. המוצר מחליף את ראש המקלחת הקבוע. בקרת הטמפרטורה הרגילה וטוש ידני לשטיפה ולניקיון נשארים.</p><div class="g acts"><div><h3>מחליקים</h3><p>המים עוברים מהגב לכתפיים, לצוואר ולראש, באותו מסלול של היד. לפני הראש יש עצירה מורגשת, כדי שהשיער יירטב רק בכוונה.</p></div><div><h3>מסובבים</h3><p>המגע מתחזק ימינה ונחלש שמאלה, בטווח מוגבל.</p></div><div><h3>עוזבים</h3><p>המים נשארים במקום ובעוצמה שנבחרו, והידיים חופשיות.</p></div></div><div class="g two"><div><h3>מעגל האינטראקציה</h3><p>כוונה, פעולה ביד, תגובת המים, משוב בגוף, ואז תיקון או שהייה. הגוף הוא התצוגה: המתרחצת מרגישה איפה המים ומתקנת, גם בלי לדעת מראש מה נעים לה. לכן התגובה של המים חייבת להרגיש מיידית.</p></div><div><h3>מקלחת אחרי יום עבודה</h3><p>היא רוצה להרגיש את המים בשכמות. מחליקה את המחוון עד שהיא מרגישה אותם שם, מסובבת מעט, מתקנת ומשחררת. אחרי כמה דקות היא ממשיכה לצוואר ונעצרת לפני הראש, כי היום היא לא חופפת.</p></div></div></div></section>
+<section class="band new" id="new"><div class="in"><h2>החידוש</h2><p><b>החידוש המוצע אינו בפייה הנעה או במסילה המתעגלת, אלא בדרך לכוון אותן.</b> הבקר חוזר בקטן על המסלול שהמים עושים סביב הגוף. מחפשים את התחושה ביד אחת, בתנועה רציפה, בלי לבחור תוכנית ובלי להסתכל על מסך.</p><p>ההצעה נשענת על עקרונות ההתאמה בין פעולה, תפקוד ומשוב בממשק אדם ומכונה (<a href="https://doi.org/10.1145/1013115.1013140">Wensveen et al., 2004</a>). המיקום והעוצמה מאוחדים בבקר אחד, עם שתי תנועות שונות. שזה אכן פשוט יותר, זו עדיין השערה.</p></div></section>
+<section class="band light" id="limits"><div class="in"><h2>היתכנות וגבולות ההצעה</h2><div class="g"><div><h3>טכנולוגיה</h3><p>האתגר המרכזי הוא העיקול. הפייה, ההנעה וצינור המים צריכים לעבור אותו בצורה חלקה, והפייה צריכה לשנות זווית כדי להישאר מכוונת לראש. נדרשים גם גובה פנוי מעל הראש ותגובה מהירה.</p></div><div><h3>בטיחות</h3><p>הפעלה במים מותנית בבדיקה מקצועית של אטימה, חשמל, מגבלות עוצמה וטמפרטורה, מניעת לכידה, עצירה ותחזוקה. אין צורך במצלמה או בזיהוי מצב רגשי.</p></div><div><h3>גבולות</h3><p>אין הבטחה לדיוק בנקודה בודדת, ומיקום העצירה לפני הראש תלוי בגובה. המחקרים תומכים בחשיבות של מאפייני המגע, אך אינם מוכיחים שהם גורמים לרגיעה. סקירת השוק והפטנטים ראשונית, ואינה הוכחה לייחודיות.</p></div></div><small>קונספט לימודי בקורס "מתודולוגיות חדשניות בעיצוב", תואר שני בעיצוב סביבה טכנולוגית, HIT. ההדמיה ממחישה את האינטראקציה ואינה תכנון הנדסי או חישוב מדויק של זרימה.</small></div></section>
 </main>
+<script>addEventListener('error',()=>{const l=document.getElementById('load');if(l)l.textContent='ההדמיה לא נטענה. נסי לפתוח בדפדפן אחר, או לרענן.'})</script>
 <script src="body.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="sim.js"></script>
+<script src="three.js"></script>
+<script src="sim.js"></script>
 </body>
 </html>
